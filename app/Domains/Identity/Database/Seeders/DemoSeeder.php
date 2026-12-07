@@ -193,9 +193,9 @@ class DemoSeeder extends Seeder
         Role::findOrCreate('super-admin');
 
         $tenant = Tenant::create([
-            'name' => 'Bergische Diakonie — Wohnbereich Aprath', 'slug' => 'aprath',
-            'ik_nummer' => '260326822',
-            'strasse' => 'Aprather Weg', 'hausnummer' => '20', 'plz' => '42489', 'ort' => 'Wülfrath',
+            'name' => 'Haus Lindenhof — Wohnbereich 1', 'slug' => 'lindenhof',
+            'ik_nummer' => '260123456',
+            'strasse' => 'Musterstraße', 'hausnummer' => '1', 'plz' => '12345', 'ort' => 'Musterstadt',
         ]);
         app(CurrentTenant::class)->set($tenant);
         $this->call(MedicationReferenceSeeder::class);
@@ -210,7 +210,7 @@ class DemoSeeder extends Seeder
         ]);
         $admin->assignRole('admin');
 
-        $building = Building::create(['name' => 'Haus Aprath']);
+        $building = Building::create(['name' => 'Haus Lindenhof']);
         $floor = Floor::create(['building_id' => $building->id, 'name' => 'Erdgeschoss']);
         $station = Station::create(['floor_id' => $floor->id, 'name' => 'Wohnbereich 1']);
 
@@ -406,7 +406,7 @@ class DemoSeeder extends Seeder
 
         $kasse = HealthInsurance::create(['name' => 'AOK Rheinland/Hamburg', 'ik_nummer' => '104212505']);
         $maria->insurances()->create(['health_insurance_id' => $kasse->id, 'versichertennr' => 'X110411319', 'ist_primaer' => true]);
-        $maria->update(['strasse' => 'Bergische Str.', 'hausnummer' => '12', 'plz' => '42489', 'ort' => 'Wülfrath']);
+        $maria->update(['strasse' => 'Musterstraße', 'hausnummer' => '12', 'plz' => '12345', 'ort' => 'Musterstadt']);
 
         $wilhelm = Resident::query()->where('name', 'Wilhelm Müller')->firstOrFail();
         CareEvent::create([
@@ -504,7 +504,7 @@ class DemoSeeder extends Seeder
         // Haustechnik (DIN 31051): Betriebsmittel mit Prüffristen + Mängelmeldungen für die Demo.
         $hausmeister = User::create(['name' => 'Frank Kessler', 'email' => 'haustechnik@opcare.local', 'password' => Hash::make('password'), 'tenant_id' => $tenant->id]);
         $hausmeister->assignRole('haustechnik');
-        $aufzug = FacilityAsset::create(['bezeichnung' => 'Aufzug Haus Aprath', 'kategorie' => AssetKategorie::Aufzug, 'standort' => 'Treppenhaus', 'norm' => 'BetrSichV', 'pruefintervall_monate' => 12, 'letzte_pruefung' => now()->subMonths(14)->toDateString()]);
+        $aufzug = FacilityAsset::create(['bezeichnung' => 'Aufzug Haus Lindenhof', 'kategorie' => AssetKategorie::Aufzug, 'standort' => 'Treppenhaus', 'norm' => 'BetrSichV', 'pruefintervall_monate' => 12, 'letzte_pruefung' => now()->subMonths(14)->toDateString()]);
         $bma = FacilityAsset::create(['bezeichnung' => 'Brandmeldeanlage', 'kategorie' => AssetKategorie::Brandschutz, 'standort' => 'gesamt', 'norm' => 'DIN 14675', 'pruefintervall_monate' => 12, 'letzte_pruefung' => now()->subMonths(5)->toDateString()]);
         FacilityAsset::create(['bezeichnung' => 'Pflegebetten WB 1 (8 Stk.)', 'kategorie' => AssetKategorie::Medizinprodukt, 'standort' => 'Wohnbereich 1', 'norm' => 'MPBetreibV', 'pruefintervall_monate' => 24, 'letzte_pruefung' => now()->subMonths(3)->toDateString()]);
         FacilityMeldung::create(['titel' => 'Heizung Zimmer 7 wird nicht warm', 'beschreibung' => 'Thermostat reagiert nicht.', 'standort' => 'Zimmer 7', 'prioritaet' => MeldungPrioritaet::Hoch, 'gemeldet_von' => $admin->id]);
@@ -526,7 +526,7 @@ class DemoSeeder extends Seeder
 
         // Eine Notfallvorsorge ist hinterlegt (Aufzug) — die häufige BMA-Störung bleibt bewusst eine sichtbare Lücke.
         StoerquelleVorsorge::create([
-            'bezeichnung' => 'Aufzug Haus Aprath', 'kategorie' => AssetKategorie::Aufzug, 'asset_id' => $aufzug->id,
+            'bezeichnung' => 'Aufzug Haus Lindenhof', 'kategorie' => AssetKategorie::Aufzug, 'asset_id' => $aufzug->id,
             'mindest_ersatzteile' => '2× Türkontakt-Schalter, 1× Notruf-Taster, Satz Steuerungs-Sicherungen',
             'dienstleister' => 'Aufzugswartung Müller GmbH', 'dienstleister_kontakt' => '0800 1234567 (24/7-Notruf)',
             'reaktionszeit' => '4 h (Personeneinschluss: 1 h)', 'reaktionszeit_stunden' => 4,
@@ -951,7 +951,7 @@ class DemoSeeder extends Seeder
                 'mildere_mittel' => ['Niederflurbett', 'Sensormatte'], 'mildere_begruendung' => 'Niederflurbett baulich nicht möglich, Sensormatte allein unzureichend',
                 'anordnung_pflegekraft' => $admin->id, 'anordnung_arzt' => 'Dr. Wagner', 'anordnung_am' => now()->subDays(20),
                 'einwilligungsstatus' => FemEinwilligung::GenehmigungErteilt,
-                'aktenzeichen' => 'XVII 4521/26', 'gericht' => 'Amtsgericht Wuppertal', 'beschluss_am' => now()->subDays(18)->toDateString(),
+                'aktenzeichen' => 'XVII 4521/26', 'gericht' => 'Amtsgericht Musterstadt', 'beschluss_am' => now()->subDays(18)->toDateString(),
                 'gueltig_bis' => now()->addMonths(11)->toDateString()]);
             $fem->protokolle()->create(['tenant_id' => $tenant->id, 'zeitpunkt' => now()->subHours(6), 'typ' => 'kontrolle', 'befund' => 'ruhig, Haut o. B.', 'indikation_gegeben' => true, 'dokumentiert_von' => $admin->id]);
         }
@@ -1041,13 +1041,13 @@ class DemoSeeder extends Seeder
             'eingang_am' => now()->subDays(10)->toDateString(), 'status' => 'erledigt', 'erledigt_am' => now()->subDays(9)->toDateString(), 'ergebnis' => 'Im Team weitergegeben.']);
 
         // Rechtliche Vertretung mit Aufgabenkreisen (§§ 1814/1815 BGB) + Portal-Konto + Ereignisse (§ 1821).
-        $betreuerUser = User::create(['name' => 'RA Petra Vormund', 'email' => 'betreuer@aprath.local',
+        $betreuerUser = User::create(['name' => 'RA Petra Vormund', 'email' => 'betreuer@lindenhof.local',
             'password' => Hash::make('password'), 'tenant_id' => $tenant->id]);
         $betreuerUser->assignRole('betreuer');
 
         Custodian::create(['tenant_id' => $tenant->id, 'resident_id' => $wilhelm->id, 'user_id' => $betreuerUser->id,
-            'typ' => VertretungTyp::GesetzlicherBetreuer->value, 'name' => 'RA Petra Vormund', 'email' => 'betreuer@aprath.local',
-            'beruflich' => true, 'gericht' => 'AG Wuppertal', 'aktenzeichen' => 'XVII 123/25',
+            'typ' => VertretungTyp::GesetzlicherBetreuer->value, 'name' => 'RA Petra Vormund', 'email' => 'betreuer@lindenhof.local',
+            'beruflich' => true, 'gericht' => 'AG Musterstadt', 'aktenzeichen' => 'XVII 123/25',
             'aufgabenkreise' => [Aufgabenkreis::Gesundheitssorge->value, Aufgabenkreis::Aufenthaltsbestimmung->value, Aufgabenkreis::Vermoegenssorge->value],
             'gueltig_bis' => now()->addYear()->toDateString(), 'bericht_intervall_monate' => 12,
             'letzter_bericht_am' => now()->subMonths(13)->toDateString()]); // Bericht überfällig → rot
@@ -1071,7 +1071,7 @@ class DemoSeeder extends Seeder
             ->update(['geprueft_am' => now()->subMonths(2)->toDateString()]); // einige geprüft → grün, Rest ungeprüft → rot
         $vtDoku = Verarbeitungstaetigkeit::where('tenant_id', $tenant->id)->where('schluessel', 'pflegedokumentation')->first();
         Auftragsverarbeitung::create(['tenant_id' => $tenant->id, 'verarbeitungstaetigkeit_id' => $vtDoku?->id,
-            'dienstleister' => 'Rechenzentrum Diakonie eG (Hosting)', 'zweck' => 'Hosting der Pflegesoftware in einem zertifizierten RZ',
+            'dienstleister' => 'Muster-Rechenzentrum eG (Hosting)', 'zweck' => 'Hosting der Pflegesoftware in einem zertifizierten RZ',
             'kategorien_daten' => 'alle in der App verarbeiteten Daten', 'unterauftragnehmer' => true,
             'vertrag_geschlossen_am' => now()->subMonths(8)->toDateString(), 'pruef_intervall_monate' => 24]); // AVV vorhanden → grün
         Auftragsverarbeitung::create(['tenant_id' => $tenant->id, 'dienstleister' => 'Externer Abrechnungsdienst',

@@ -5,8 +5,8 @@ use App\Domains\Identity\Models\User;
 
 it('hält Einrichtungs-Stammdaten und Nutzer', function () {
     $t = Tenant::create([
-        'name' => 'Haus Aprath', 'slug' => 'aprath',
-        'traeger' => 'Bergische Diakonie', 'ik_nummer' => '260123456',
+        'name' => 'Haus Lindenhof', 'slug' => 'lindenhof',
+        'traeger' => 'Musterträger', 'ik_nummer' => '260123456',
         'settings' => ['stichtag_quartal' => 1], 'aktiv' => true,
     ]);
     User::factory()->create(['tenant_id' => $t->id]);

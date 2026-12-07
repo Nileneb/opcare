@@ -1,7 +1,7 @@
 <div>
     <div class="page-head">
         <div>
-            <p class="kicker">Wohnbereich Aprath</p>
+            <p class="kicker">Wohnbereich Lindenhof</p>
             <h1>Übersicht</h1>
             <p class="lead">Pflegedokumentation auf einen Blick — Stammdaten, SIS®-Planung und Spracherfassung.</p>
         </div>

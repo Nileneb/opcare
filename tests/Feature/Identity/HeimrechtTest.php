@@ -12,7 +12,7 @@ use Livewire\Livewire;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
-    $this->tenant = Tenant::create(['name' => 'Haus Aprath', 'slug' => 'aprath', 'plz' => '42489', 'ort' => 'Wülfrath']);
+    $this->tenant = Tenant::create(['name' => 'Haus Lindenhof', 'slug' => 'lindenhof', 'plz' => '42489', 'ort' => 'Wülfrath']);
     app(CurrentTenant::class)->set($this->tenant);
     Role::findOrCreate('admin');
     Role::findOrCreate('kueche');

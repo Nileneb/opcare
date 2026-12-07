@@ -21,7 +21,7 @@ use App\Domains\Medication\Models\VitalReading;
 use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
-    $t = Tenant::create(['name' => 'A', 'slug' => 'a', 'ik_nummer' => '260326822', 'strasse' => 'Aprather Weg', 'hausnummer' => '20', 'plz' => '42489', 'ort' => 'Wülfrath']);
+    $t = Tenant::create(['name' => 'A', 'slug' => 'a', 'ik_nummer' => '260123456', 'strasse' => 'Musterstraße', 'hausnummer' => '20', 'plz' => '42489', 'ort' => 'Wülfrath']);
     app(CurrentTenant::class)->set($t);
     $user = User::factory()->create(['tenant_id' => $t->id]);
     $this->resident = Resident::factory()->create(['geschlecht' => 'w', 'geburtsdatum' => '1940-05-10', 'name' => 'Erika Muster', 'pflegegrad' => 3]);
@@ -190,12 +190,12 @@ it('fügt die dokumentierende Einheit (Organization/Practitioner/PractitionerRol
 
     // Einrichtungs-Stammdaten (IK + Adresse) aus dem Tenant fließen in die ÜLB-Organization
     $org = $resources->firstWhere('resourceType', 'Organization');
-    expect($org['identifier'][0]['value'])->toBe('260326822')
+    expect($org['identifier'][0]['value'])->toBe('260123456')
         ->and($org['identifier'][0]['system'])->toBe('http://fhir.de/sid/arge-ik/iknr')
-        ->and($org['address'][0]['line'][0])->toBe('Aprather Weg 20')
+        ->and($org['address'][0]['line'][0])->toBe('Musterstraße 20')
         ->and($org['address'][0]['postalCode'])->toBe('42489')
         ->and($org['address'][0]['city'])->toBe('Wülfrath')
-        ->and($org['address'][0]['_line'][0]['extension'][1]['valueString'])->toBe('Aprather Weg');
+        ->and($org['address'][0]['_line'][0]['extension'][1]['valueString'])->toBe('Musterstraße');
 });
 
 it('lässt IK + Adresse in der ÜLB-Organization weg, wenn der Tenant sie nicht hat', function () {

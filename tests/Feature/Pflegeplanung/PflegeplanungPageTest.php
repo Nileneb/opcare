@@ -29,7 +29,7 @@ it('rendert das SIS-Dashboard mit echten Bewohner- und Lebensbereichs-Daten', fu
 it('liefert die Pflegeplanungs-Route für eingeloggte Nutzer aus', function () {
     $this->actingAs($this->admin)->get('/pflegeplanung')
         ->assertOk()
-        ->assertSee('Bergische Diakonie', false);
+        ->assertSee('OPCare', false);
 });
 
 it('schützt die App-Routen vor Gästen', function () {

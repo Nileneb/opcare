@@ -1,12 +1,4 @@
-/* ==========================================================================
-   Bergische Diakonie — Design Tokens (colors + type)
-   --------------------------------------------------------------------------
-   Palette derived from the official logo: vivid green mark (#1FA23F) +
-   charcoal blue-grey wordmark (#3C4448) on white. Green = brand/accent,
-   charcoal = text/headings, cool light neutrals = surfaces.
-   🟡 Greens are sampled from the logo PNG; fine-tune against the CD guide.
-   Typeface is a substitute (Hanken Grotesk) — swap for the brand font.
-   ========================================================================== */
+/* OPCare — Design Tokens (colors + type) */
 
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
@@ -15,19 +7,19 @@
      BASE PALETTE
      ---------------------------------------------------------------------- */
 
-  /* Brand green (sampled from logo mark ≈ #1FA23F) */
-  --green-050: #F1FAF3;
-  --green-100: #DCF1E2;
-  --green-300: #82CE97;
-  --green-500: #1FA23F;   /* ← brand green (logo mark) */
-  --green-600: #1B8D38;   /* primary button */
-  --green-700: #157030;   /* hover / press, deep */
-  --green-800: #0F5325;   /* forest — banners, stats band */
-  --green-900: #0A3B1B;
+  /* Brand teal */
+  --green-050: #F0FDFA;
+  --green-100: #CCFBF1;
+  --green-300: #5EEAD4;
+  --green-500: #0D9488;   
+  --green-600: #0F766E;   /* primary button */
+  --green-700: #115E59;   /* hover / press, deep */
+  --green-800: #134E4A;   /* forest — banners, stats band */
+  --green-900: #042F2E;
 
-  /* Charcoal ink (sampled from wordmark ≈ #3C4448) — cool blue-grey */
-  --ink-900: #2A3133;   /* primary text */
-  --ink-700: #3C4448;   /* wordmark / headings */
+  /* Slate ink */
+  --ink-900: #1E293B;   /* primary text */
+  --ink-700: #334155;   /* headings */
   --ink-500: #5C656A;   /* secondary text */
   --ink-300: #98A1A4;   /* muted / placeholder */
 

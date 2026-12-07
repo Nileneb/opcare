@@ -5,7 +5,7 @@
 
 :root {
   /* Ampel — kräftig (Default). Per data-amp="soft" gedämpft. */
-  --amp-green:  #1B8D38;
+  --amp-green:  #0F766E;
   --amp-amber:  #D38A00;
   --amp-red:    #D2492F;
   --amp-green-bg: #E4F3E9;
@@ -564,7 +564,7 @@ html, body {
   background: var(--color-accent); color: white;
   display: grid; place-items: center; cursor: pointer;
   border: none;
-  box-shadow: 0 0 0 0 rgba(31,162,63,.45);
+  box-shadow: 0 0 0 0 rgba(13,148,136,.45);
 }
 .sis-rec-orb.is-rec { background: var(--amp-red); animation: sis-pulse 1.6s var(--ease) infinite; }
 @keyframes sis-pulse {

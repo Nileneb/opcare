@@ -6,7 +6,7 @@ use App\Domains\CarePlanning\Enums\SisTopicField;
 
 /**
  * Anzeige-Metadaten der 6 SIS®-Lebensbereiche für die Pflegeplanungs-UI
- * (Bergische-Diakonie-Design): Kurztitel, Leitfrage, Tint-Farbe, Icon-Key.
+ * (OPCare-Design): Kurztitel, Leitfrage, Tint-Farbe, Icon-Key.
  * Reihenfolge ist FIX (SIS-Design-Regel #2: Bereiche immer gleich positioniert).
  */
 final class SisAreaCatalog

@@ -28,7 +28,7 @@
 <body>
     <div class="auth-wrap">
         <div class="auth-brand">
-            <img src="{{ asset('sis/assets/logo.png') }}" alt="Bergische Diakonie" />
+            <img src="{{ asset('sis/assets/logo.svg') }}" alt="OPCare" />
             <span class="name">OPCare<small>SIS® Pflegeplanung</small></span>
         </div>
         {{ $slot }}

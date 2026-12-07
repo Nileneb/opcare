@@ -32,7 +32,7 @@
     @endphp
     <header class="app-top">
         <a class="app-brand" href="{{ route('overview') }}" style="text-decoration:none">
-            <img src="{{ asset('sis/assets/logo.png') }}" alt="Bergische Diakonie" />
+            <img src="{{ asset('sis/assets/logo.svg') }}" alt="OPCare" />
             <span class="name">OPCare<small>SIS® Pflegeplanung</small></span>
         </a>
         <nav class="app-nav">

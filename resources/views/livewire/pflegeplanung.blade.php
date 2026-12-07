@@ -4,7 +4,7 @@
     {{-- ============================ TOP BAR ============================ --}}
     <header class="sis-top">
         <a class="sis-brand" href="{{ route('overview') }}" style="text-decoration:none" title="Zurück zur Übersicht">
-            <img src="{{ asset('sis/assets/logo.png') }}" alt="Bergische Diakonie" />
+            <img src="{{ asset('sis/assets/logo.svg') }}" alt="OPCare" />
             <span class="sis-product">Pflegeplanung<small>SIS® · ← OPCare</small></span>
         </a>
         <div class="sis-top-search">
@@ -14,7 +14,7 @@
         <div class="sis-shift">
             <div class="sis-shift-meta">
                 <b x-text="nurse.name"></b>
-                <span x-text="nurse.schicht + ' · Wohnbereich Aprath'"></span>
+                <span x-text="nurse.schicht + ' · Wohnbereich Lindenhof'"></span>
             </div>
             <div class="sis-avatar" style="width:40px;height:40px;background:var(--ink-700);color:#fff;font-size:14px"
                  x-text="nurse.initials"></div>

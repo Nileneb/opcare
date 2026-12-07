@@ -135,7 +135,7 @@ try {
     const repCtx = await browser.newContext({ viewport: { width: 1440, height: 960 } });
     const rep = await repCtx.newPage();
     await rep.goto(base + '/login', { waitUntil: 'networkidle' });
-    await rep.fill('#email', process.env.PORTAL_EMAIL || 'betreuer@aprath.local');
+    await rep.fill('#email', process.env.PORTAL_EMAIL || 'betreuer@lindenhof.local');
     await rep.fill('#password', process.env.PORTAL_PASSWORD || 'password');
     await Promise.all([
         rep.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 15000 }).catch(() => {}),

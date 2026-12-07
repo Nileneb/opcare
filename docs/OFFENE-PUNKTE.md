@@ -84,7 +84,7 @@ Noch offen:
 ## E. Technische/Infra-Notizen
 - **Memory-Server (mcp.linn.games)** war in dieser Session durchgängig down (Timeout/500). Prefetch/Feedback nicht
   möglich; bei Neustart Healthcheck `curl https://mcp.linn.games/health`.
-- **Demo-Daten**: nur Tenant „Aprath" ist voll geseedet; „Birkenhof" minimal. Screenshots via `scripts/shots.mjs`
+- **Demo-Daten**: nur Tenant „Lindenhof" ist voll geseedet; „Birkenhof" minimal. Screenshots via `scripts/shots.mjs`
   brauchen 2FA-Recovery-Setup (siehe Skript-Kopf).
 - **Tätigkeits-/Kompetenz-/Beauftragten-Kataloge** werden per `*Defaults::ensureFor()` idempotent je Tenant
   angelegt (kein Seeder-Zwang), u. a. beim Seiten-Mount.
